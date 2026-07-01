@@ -1,0 +1,58 @@
+RewriteEngine On
+
+# ============================================================
+# SECURITY HEADERS
+# ============================================================
+<IfModule mod_headers.c>
+Header always set X-Content-Type-Options "nosniff"
+Header always set X-Frame-Options "SAMEORIGIN"
+Header always set X-XSS-Protection "1; mode=block"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# ============================================================
+# BLOCK SENSITIVE FILES
+# ============================================================
+<FilesMatch "(\.env|\.htpasswd|package\.json|package-lock\.json|bun\.lock)$">
+Order allow,deny
+Deny from all
+</FilesMatch>
+
+# ============================================================
+# API
+# ============================================================
+
+RewriteCond %{REQUEST_URI} ^/api
+RewriteRule ^api/(.*)$ http://127.0.0.1:5061/api/$1 [P,L,QSA]
+
+# ============================================================
+# UPLOADS
+# ============================================================
+
+RewriteCond %{REQUEST_URI} ^/uploads/user_images
+RewriteRule ^ - [L]
+
+RewriteCond %{REQUEST_URI} ^/uploads
+RewriteRule ^uploads/(.*)$ http://127.0.0.1:5061/uploads/$1 [P,L,QSA]
+
+# ============================================================
+# STATIC
+# ============================================================
+
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^ - [L]
+
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# ============================================================
+# REACT
+# ============================================================
+
+RewriteRule ^ index.html [L]
+
+# php -- BEGIN cPanel-generated handler
+<IfModule mime_module>
+AddHandler application/x-httpd-ea-php82 .php .php8 .phtml
+</IfModule>
+# php -- END cPanel-generated handler

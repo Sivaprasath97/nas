@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 98%;
+    --foreground: 0 0% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 12%;
+
+    --primary: 0 100% 25%;
+    --primary-foreground: 43 56% 90%;
+
+    --secondary: 43 56% 52%;
+    --secondary-foreground: 0 0% 10%;
+
+    --muted: 30 10% 94%;
+    --muted-foreground: 0 0% 40%;
+
+    --accent: 43 56% 52%;
+    --accent-foreground: 0 0% 10%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 30 15% 88%;
+    --input: 30 15% 88%;
+    --ring: 0 100% 25%;
+
+    --radius: 0.5rem;
+
+    --success: 142 76% 36%;
+    --success-foreground: 0 0% 100%;
+    --warning: 32 95% 44%;
+    --warning-foreground: 0 0% 100%;
+
+    --sidebar-background: 0 100% 20%;
+    --sidebar-foreground: 43 30% 90%;
+    --sidebar-primary: 43 56% 52%;
+    --sidebar-primary-foreground: 0 0% 10%;
+    --sidebar-accent: 0 80% 28%;
+    --sidebar-accent-foreground: 43 30% 90%;
+    --sidebar-border: 0 60% 30%;
+    --sidebar-ring: 43 56% 52%;
+
+    --gold: 43 56% 52%;
+    --gold-foreground: 0 0% 10%;
+    --maroon: 0 100% 25%;
+    --maroon-foreground: 43 56% 90%;
+  }
+
+  .dark {
+    --background: 0 0% 8%;
+    --foreground: 43 30% 90%;
+    --card: 0 0% 12%;
+    --card-foreground: 43 30% 90%;
+    --popover: 0 0% 12%;
+    --popover-foreground: 43 30% 90%;
+    --primary: 0 100% 25%;
+    --primary-foreground: 43 56% 90%;
+    --secondary: 43 56% 52%;
+    --secondary-foreground: 0 0% 10%;
+    --muted: 0 0% 18%;
+    --muted-foreground: 0 0% 60%;
+    --accent: 43 56% 52%;
+    --accent-foreground: 0 0% 10%;
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 43 56% 52%;
+    --sidebar-background: 0 100% 15%;
+    --sidebar-foreground: 43 30% 90%;
+    --sidebar-primary: 43 56% 52%;
+    --sidebar-primary-foreground: 0 0% 10%;
+    --sidebar-accent: 0 80% 22%;
+    --sidebar-accent-foreground: 43 30% 90%;
+    --sidebar-border: 0 60% 25%;
+    --sidebar-ring: 43 56% 52%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer components {
+  .stat-card {
+    @apply rounded-lg border bg-card p-6 shadow-sm transition-shadow hover:shadow-md;
+  }
+  .table-hover-row {
+    @apply transition-colors hover:bg-muted/50;
+  }
+  .table-alt-row:nth-child(even) {
+    @apply bg-muted/30;
+  }
+  .status-verified {
+    @apply bg-success/10 text-success;
+  }
+  .status-pending {
+    @apply bg-warning/10 text-warning;
+  }
+}
